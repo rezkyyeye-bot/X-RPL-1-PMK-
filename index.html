@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X RPL 1 — SMK Pratama Mulya Karawang</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ========== LATAR BELAKANG ANIMASI BERGERAK ========== */
+        .latar-animasi {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(-45deg, #f97316, #ea580c, #16a34a, #15803d, #f97316);
+            background-size: 500% 500%;
+            animation: gerakLatar 10s ease infinite;
+            z-index: -3;
+        }
+
+        .gelombang-1, .gelombang-2 {
+            position: fixed;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            opacity: 0.25;
+            z-index: -2;
+        }
+
+        .gelombang-1 {
+            background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 50%);
+            animation: putarKanan 20s linear infinite;
+        }
+
+        .gelombang-2 {
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 50%);
+            animation: putarKiri 30s linear infinite;
+        }
+
+        @keyframes gerakLatar {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes putarKanan {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        @keyframes putarKiri {
+            from { transform: rotate(360deg); }
+            to   { transform: rotate(0deg); }
+        }
+
+        /* ========== PARTIKEL BINTANG TERBANG ========== */
+        .bintang {
+            position: fixed;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 0 8px 2px rgba(255,255,255,0.5);
+            z-index: -1;
+            animation: naikTerbang linear infinite;
+        }
+
+        @keyframes naikTerbang {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% { opacity: 1; transform: scale(1); }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-10vh) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* ========== LOGO SEKOLAH ========== */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 25px;
+            animation: logoMasuk 1.2s ease-out;
+        }
+
+        .logo-sekolah {
+            max-width: 140px;
+            height: auto;
+            transition: transform 0.4s ease;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+
+        .logo-sekolah:hover {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        @keyframes logoMasuk {
+            from { opacity: 0; transform: translateY(-20px) scale(0.8); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ========== KONTEN UTAMA ========== */
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            padding: 22px;
+            background: linear-gradient(135deg, #f97316, #ea580c);
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+            margin-bottom: 25px;
+            animation: munculDariAtas 1s ease-out;
+        }
+
+        @keyframes munculDariAtas {
+            from { opacity: 0; transform: translateY(-30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #16a34a;
+            border-left: 5px solid #f97316;
+            padding-left: 12px;
+            margin: 35px 0 15px;
+            background: rgba(255,255,255,0.85);
+            padding: 8px 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        p {
+            font-size: 16px;
+            text-align: justify;
+            margin-bottom: 15px;
+            background: rgba(255,255,255,0.9);
+            padding: 12px 18px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        hr {
+            border: none;
+            height: 4px;
+            background: linear-gradient(to right, #f97316, #22c55e);
+            border-radius: 2px;
+            margin: 30px 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(249, 115, 22, 0.25);
+            margin: 10px auto;
+            border: 3px solid #16a34a;
+            background: white;
+            padding: 5px;
+        }
+
+        ul {
+            background: rgba(255,255,255,0.95);
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(22, 163, 74, 0.15);
+            border-left: 4px solid #f97316;
+        }
+
+        ul li {
+            list-style: none;
+            padding: 12px 0;
+            border-bottom: 1px dashed #bbf7d0;
+            font-size: 16px;
+        }
+
+        ul li:last-child {
+            border-bottom: none;
+        }
+
+        ul li::before {
+            content: "🟢";
+            margin-right: 10px;
+        }
+
+        a {
+            color: #f97316;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: #16a34a;
+            text-decoration: underline;
+        }
+
+        .link-box {
+            background: linear-gradient(135deg, rgba(240,253,244,0.95), rgba(255,237,213,0.95));
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            border: 2px solid #f97316;
+            box-shadow: 0 4px 12px rgba(249,115,22,0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Latar Animasi Bergerak -->
+    <div class="latar-animasi"></div>
+    <div class="gelombang-1"></div>
+    <div class="gelombang-2"></div>
+
+    <!-- Partikel Bintang Berterbangan -->
+    <script>
+        const jumlahBintang = 30;
+        for(let i = 0; i < jumlahBintang; i++){
+            let bintang = document.createElement('div');
+            bintang.classList.add('bintang');
+            let ukuran = 4 + Math.random() * 8;
+            bintang.style.width = ukuran + 'px';
+            bintang.style.height = ukuran + 'px';
+            bintang.style.left = Math.random() * 100 + '%';
+            bintang.style.animationDelay = Math.random() * 8 + 's';
+            bintang.style.animationDuration = (4 + Math.random() * 6) + 's';
+            document.body.appendChild(bintang);
+        }
+    </script>
+
+    <!-- LOGO SEKOLAH -->
+    <div class="logo-container">
+        <img src="Logo PMK.jpg" alt="Logo SMK Pratama Mulya Karawang" class="logo-sekolah">
+    </div>
+
+    <h1>Selamat Datang di Website Kelas X RPL 1</h1>
+    
+    <p style="text-align: center; font-size: 17px; color: #78350f; background: transparent; box-shadow: none; padding: 0;">
+        Ini adalah website pertama kami — tempat berbagi kenangan dan pengalaman belajar bersama di kelas.
+    </p>
+
+    <hr>
+
+    <h2>👤 Biodata Kelas</h2>
+    <p>Kami adalah siswa-siswi kelas <strong>X RPL 1</strong> dari <strong>SMK Pratama Mulya Karawang</strong>. Bersama kami belajar, berkarya, dan tumbuh menjadi generasi yang kreatif dan tangguh.</p>
+
+    <h2>📸 Foto Bersama</h2>
+    <img src="r.jpg.jpeg" alt="Foto Bersama Kelas X RPL 1">
+
+    <h2>🏫 Struktur Organisasi Kelas</h2>
+    <ul>
+        <li>Ketua Kelas &nbsp;&nbsp;&nbsp;&nbsp;: Rendy Erlangga</li>
+        <li>Wakil Ketua &nbsp;&nbsp;&nbsp;: Astriyani</li>
+        <li>Sekretaris &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Desi Anjani & Tania Imelda Putri</li>
+        <li>Bendahara &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: Desi Anjani & Tania Imelda Putri</li>
+    </ul>
+
+    <h2>🔗 Tautan Resmi Sekolah</h2>
+    <div class="link-box">
+        <p style="background: transparent; box-shadow: none; padding: 0; margin: 0 0 10px 0;">Untuk informasi lebih lengkap mengenai sekolah kami, kunjungi situs resmi:</p>
+        <a href="https://smkpratamamulya.sch.id/" target="_blank">🌐 smkpratamamulya.sch.id</a>
+    </div>
+
+</body>
+</html>
